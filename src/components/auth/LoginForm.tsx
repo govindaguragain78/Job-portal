@@ -2,7 +2,10 @@
 
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useMutation } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
 import axios from "axios";
 import toast from "react-hot-toast";
 
@@ -12,6 +15,8 @@ import { ILoginData } from "@/types/auth.types";
 import Input from "@/components/common/form/Input";
 
 const LoginForm = () => {
+  const queryClient = useQueryClient();
+
   const {
     register,
     handleSubmit,
@@ -27,6 +32,10 @@ const LoginForm = () => {
       toast.success(
         response.message || "Login successful"
       );
+
+      queryClient.invalidateQueries({
+        queryKey: ["profile"],
+      });
     },
 
     onError: (error: unknown) => {
