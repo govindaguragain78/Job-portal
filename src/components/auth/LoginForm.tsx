@@ -1,0 +1,78 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+import toast from "react-hot-toast";
+
+import { loginSchema } from "@/schema/auth.schema";
+import { loginUser } from "@/api/auth.api";
+import { ILoginData } from "@/types/auth.types";
+import Input from "@/components/common/form/Input";
+
+const LoginForm = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ILoginData>({
+    resolver: yupResolver(loginSchema),
+  });
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: loginUser,
+
+    onSuccess: (response) => {
+      toast.success(
+        response.message || "Login successful"
+      );
+    },
+
+    onError: (error: unknown) => {
+      if (axios.isAxiosError(error)) {
+        toast.error(
+          error.response?.data?.message ||
+            "Login failed"
+        );
+      } else {
+        toast.error("Login failed");
+      }
+    },
+  });
+
+  const onSubmit = (data: ILoginData) => {
+    mutate(data);
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="w-full max-w-md space-y-4"
+    >
+      <Input
+        label="Email"
+        type="email"
+        {...register("email")}
+        error={errors.email?.message}
+      />
+
+      <Input
+        label="Password"
+        type="password"
+        {...register("password")}
+        error={errors.password?.message}
+      />
+
+      <button
+        type="submit"
+        disabled={isPending}
+        className="w-full bg-black p-2 text-white"
+      >
+        {isPending ? "Logging in..." : "Login"}
+      </button>
+    </form>
+  );
+};
+
+export default LoginForm;

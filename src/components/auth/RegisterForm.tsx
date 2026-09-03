@@ -1,13 +1,15 @@
 "use client";
 
-import axios from "axios";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+import toast from "react-hot-toast";
+
 import { registerSchema } from "@/schema/auth.schema";
 import { registerUser } from "@/api/auth.api";
 import { IRegisterData, UserRole } from "@/types/auth.types";
-import toast from "react-hot-toast";
+import Input from "@/components/common/form/Input";
 
 const RegisterForm = () => {
   const {
@@ -23,19 +25,22 @@ const RegisterForm = () => {
     mutationFn: registerUser,
 
     onSuccess: (response) => {
-      toast.success(response.message || "Registered successfully");
+      toast.success(
+        response.message || "Registered successfully"
+      );
       reset();
     },
 
-onError: (error: unknown) => {
-  if (axios.isAxiosError(error)) {
-    toast.error(
-      error.response?.data?.message || "Registration failed"
-    );
-  } else {
-    toast.error("Registration failed");
-  }
-},
+    onError: (error: unknown) => {
+      if (axios.isAxiosError(error)) {
+        toast.error(
+          error.response?.data?.message ||
+            "Registration failed"
+        );
+      } else {
+        toast.error("Registration failed");
+      }
+    },
   });
 
   const onSubmit = (data: IRegisterData) => {
@@ -47,72 +52,49 @@ onError: (error: unknown) => {
       onSubmit={handleSubmit(onSubmit)}
       className="w-full max-w-md space-y-4"
     >
-      <div>
-        <label>Name</label>
+      <Input
+        label="Name"
+        type="text"
+        {...register("name")}
+        error={errors.name?.message}
+      />
 
-        <input
-          type="text"
-          {...register("name")}
-          className="w-full border p-2"
-        />
+      <Input
+        label="Email"
+        type="email"
+        {...register("email")}
+        error={errors.email?.message}
+      />
 
-        {errors.name && (
-          <p className="text-sm text-red-500">
-            {errors.name.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label>Email</label>
-
-        <input
-          type="email"
-          {...register("email")}
-          className="w-full border p-2"
-        />
-
-        {errors.email && (
-          <p className="text-sm text-red-500">
-            {errors.email.message}
-          </p>
-        )}
-      </div>
+      <Input
+        label="Password"
+        type="password"
+        {...register("password")}
+        error={errors.password?.message}
+      />
 
       <div>
-        <label>Password</label>
-
-        <input
-          type="password"
-          {...register("password")}
-          className="w-full border p-2"
-        />
-
-        {errors.password && (
-          <p className="text-sm text-red-500">
-            {errors.password.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label>Role</label>
+        <label className="mb-1 block">
+          Role
+        </label>
 
         <select
           {...register("role")}
           className="w-full border p-2"
         >
           <option value="">Select role</option>
+
           <option value={UserRole.JOB_SEEKER}>
             Job Seeker
           </option>
+
           <option value={UserRole.EMPLOYER}>
             Employer
           </option>
         </select>
 
         {errors.role && (
-          <p className="text-sm text-red-500">
+          <p className="mt-1 text-sm text-red-500">
             {errors.role.message}
           </p>
         )}
