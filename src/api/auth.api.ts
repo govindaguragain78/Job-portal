@@ -1,4 +1,5 @@
 import API from "./index";
+
 import {
   ILoginData,
   IRegisterData,
@@ -23,7 +24,32 @@ export const updateProfile = async (data: FormData) => {
   const response = await API.put("/auth/profile", data);
   return response.data;
 };
+
 export const logoutUser = async () => {
   const response = await API.post("/auth/logout");
+  return response.data;
+};
+
+// Forgot password
+export const forgotPassword = async (email: string) => {
+  const response = await API.post("/auth/forgot-password", {
+    email,
+  });
+
+  return response.data;
+};
+
+// Reset password
+export const resetPassword = async (
+  token: string,
+  password: string
+) => {
+  const response = await API.post(
+    `/auth/reset-password/${token}`,
+    {
+      password,
+    }
+  );
+
   return response.data;
 };
