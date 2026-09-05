@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { getProfile } from "@/api/auth.api";
+import Image from "next/image";
 
 const ProfilePage = () => {
   const { data, isLoading, isError } = useQuery({
@@ -27,13 +28,15 @@ const ProfilePage = () => {
       </h1>
 
       <div className="mt-6 border border-gray-200 bg-white p-6 text-black">
-        {user.profileImage?.path && (
-          <img
-            src={user.profileImage.path}
-            alt="Profile"
-            className="mb-5 h-24 w-24 rounded-full object-cover"
-          />
-        )}
+{user.profileImage?.path && (
+  <Image
+    src={user.profileImage.path}
+    alt="Profile"
+    width={96}
+    height={96}
+    className="mb-5 h-24 w-24 rounded-full object-cover"
+  />
+)}
 
         <div className="space-y-3">
           <p>
