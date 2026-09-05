@@ -1,8 +1,10 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { getProfile } from "@/api/auth.api";
 import Image from "next/image";
+import { useQuery } from "@tanstack/react-query";
+
+import { getProfile } from "@/api/auth.api";
+import ProfileForm from "@/components/profile/ProfileForm";
 
 const ProfilePage = () => {
   const { data, isLoading, isError } = useQuery({
@@ -28,15 +30,15 @@ const ProfilePage = () => {
       </h1>
 
       <div className="mt-6 border border-gray-200 bg-white p-6 text-black">
-{user.profileImage?.path && (
-  <Image
-    src={user.profileImage.path}
-    alt="Profile"
-    width={96}
-    height={96}
-    className="mb-5 h-24 w-24 rounded-full object-cover"
-  />
-)}
+        {user.profileImage?.path && (
+          <Image
+            src={user.profileImage.path}
+            alt="Profile"
+            width={96}
+            height={96}
+            className="mb-5 h-24 w-24 rounded-full object-cover"
+          />
+        )}
 
         <div className="space-y-3">
           <p>
@@ -48,11 +50,13 @@ const ProfilePage = () => {
           </p>
 
           <p>
-            <strong>Phone:</strong> {user.phone || "Not added"}
+            <strong>Phone:</strong>{" "}
+            {user.phone || "Not added"}
           </p>
 
           <p>
-            <strong>Location:</strong> {user.location || "Not added"}
+            <strong>Location:</strong>{" "}
+            {user.location || "Not added"}
           </p>
 
           <p>
@@ -63,7 +67,8 @@ const ProfilePage = () => {
           </p>
 
           <p>
-            <strong>Bio:</strong> {user.bio || "Not added"}
+            <strong>Bio:</strong>{" "}
+            {user.bio || "Not added"}
           </p>
 
           {user.resume && (
@@ -78,6 +83,8 @@ const ProfilePage = () => {
           )}
         </div>
       </div>
+
+      <ProfileForm user={user} />
     </section>
   );
 };
