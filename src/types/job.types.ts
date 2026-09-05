@@ -16,11 +16,3 @@ export interface IJob {
   createdAt?: string;
   updatedAt?: string;
 }
-
-export interface ICreateJobData {
-  title: string;
-  description: string;
-  location: string;
-  salary?: number;
-  jobType: string;
-}
