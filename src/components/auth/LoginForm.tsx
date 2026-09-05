@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
@@ -11,12 +12,16 @@ import axios from "axios";
 import toast from "react-hot-toast";
 
 import { loginSchema } from "@/schema/auth.schema";
-import { loginUser } from "@/api/auth.api";
-import { ILoginData } from "@/types/auth.types";
+import { loginUser, getProfile } from "@/api/auth.api";
+import {
+  ILoginData,
+  UserRole,
+} from "@/types/auth.types";
 import Input from "@/components/common/form/Input";
 
 const LoginForm = () => {
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const {
     register,
@@ -29,14 +34,25 @@ const LoginForm = () => {
   const { mutate, isPending } = useMutation({
     mutationFn: loginUser,
 
-    onSuccess: (response) => {
+    onSuccess: async (response) => {
       toast.success(
         response.message || "Login successful"
       );
 
-      queryClient.invalidateQueries({
-        queryKey: ["profile"],
-      });
+      const profileResponse = await getProfile();
+
+      queryClient.setQueryData(
+        ["profile"],
+        profileResponse
+      );
+
+      const user = profileResponse.data;
+
+      if (user.role === UserRole.EMPLOYER) {
+        router.push("/employer/dashboard");
+      } else {
+        router.push("/jobs");
+      }
     },
 
     onError: (error: unknown) => {
