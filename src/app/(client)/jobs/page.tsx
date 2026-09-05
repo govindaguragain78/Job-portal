@@ -1,42 +1,71 @@
 "use client";
 
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 
 import { getAllJobs } from "@/api/jobs.api";
 import { IJob } from "@/types/job.types";
 
 const JobsPage = () => {
+  const [search, setSearch] = useState("");
+  const [location, setLocation] = useState("");
+  const [jobType, setJobType] = useState("");
+
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["jobs"],
-    queryFn: () => getAllJobs(),
+    queryKey: ["jobs", search, location, jobType],
+    queryFn: () =>
+      getAllJobs({
+        search,
+        location,
+        jobType,
+      }),
   });
 
-const jobs: IJob[] = data?.data?.jobs || [];
+  const jobs: IJob[] = data?.data?.jobs || [];
 
   if (isLoading) {
-    return (
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        Loading jobs...
-      </div>
-    );
+    return <p>Loading jobs...</p>;
   }
 
   if (isError) {
-    return (
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        Failed to load jobs.
-      </div>
-    );
+    return <p>Failed to load jobs.</p>;
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-10">
-      <h1 className="mb-6 text-3xl font-bold">
-        Available Jobs
-      </h1>
+    <section className="mx-auto max-w-6xl px-6 py-8">
+      <h1 className="text-3xl font-bold">Jobs</h1>
 
-      <div className="space-y-4">
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <input
+          type="text"
+          placeholder="Search jobs"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="border border-gray-300 p-2"
+        />
+
+        <input
+          type="text"
+          placeholder="Location"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          className="border border-gray-300 p-2"
+        />
+
+        <select
+          value={jobType}
+          onChange={(e) => setJobType(e.target.value)}
+          className="border border-gray-300 p-2"
+        >
+          <option value="">All Job Types</option>
+          <option value="Full Time">Full Time</option>
+          <option value="Part Time">Part Time</option>
+          <option value="Internship">Internship</option>
+          <option value="Contract">Contract</option>
+        </select>
+      </div>
+
+      <div className="mt-8 space-y-4">
         {jobs.length === 0 ? (
           <p>No jobs found.</p>
         ) : (
@@ -49,30 +78,24 @@ const jobs: IJob[] = data?.data?.jobs || [];
                 {job.title}
               </h2>
 
-              <p className="mt-1 text-gray-600">
+              <p className="mt-2">
                 {job.company?.name}
               </p>
 
-              <p className="mt-2">
-                {job.location}
-              </p>
+              <p>{job.location}</p>
 
-              <p className="mt-1">
-                {job.jobType}
-              </p>
+              <p>{job.jobType}</p>
 
               {job.salary && (
-                <p className="mt-1">
-                  Salary: {job.salary}
-                </p>
+                <p>Salary: {job.salary}</p>
               )}
 
-              <Link
+              <a
                 href={`/jobs/${job._id}`}
                 className="mt-4 inline-block bg-black px-4 py-2 text-white"
               >
                 View Details
-              </Link>
+              </a>
             </div>
           ))
         )}

@@ -1,12 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import toast from "react-hot-toast";
 
-import { getEmployerJobs } from "@/api/jobs.api";
+import {
+  getEmployerJobs,
+  deleteJob,
+} from "@/api/jobs.api";
 import { IJob } from "@/types/job.types";
 
 const EmployerJobsPage = () => {
+  const queryClient = useQueryClient();
+
   const { data, isLoading, isError } = useQuery({
     queryKey: ["employer-jobs"],
     queryFn: getEmployerJobs,
@@ -14,6 +24,25 @@ const EmployerJobsPage = () => {
 
   const jobs: IJob[] =
     data?.data?.jobs || data?.data || [];
+
+  const {
+    mutate: removeJob,
+    isPending: isDeleting,
+  } = useMutation({
+    mutationFn: deleteJob,
+
+    onSuccess: () => {
+      toast.success("Job deleted successfully");
+
+      queryClient.invalidateQueries({
+        queryKey: ["employer-jobs"],
+      });
+    },
+
+    onError: () => {
+      toast.error("Failed to delete job");
+    },
+  });
 
   if (isLoading) {
     return <p>Loading jobs...</p>;
@@ -66,6 +95,14 @@ const EmployerJobsPage = () => {
                 >
                   Edit
                 </Link>
+
+                <button
+                  onClick={() => removeJob(job._id)}
+                  disabled={isDeleting}
+                  className="border px-4 py-2"
+                >
+                  {isDeleting ? "Deleting..." : "Delete"}
+                </button>
 
                 <Link
                   href={`/employer/applicants/${job._id}`}
