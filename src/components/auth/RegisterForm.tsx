@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation } from "@tanstack/react-query";
@@ -107,6 +108,16 @@ const RegisterForm = () => {
       >
         {isPending ? "Registering..." : "Register"}
       </button>
+
+      <p className="text-center text-sm text-gray-600">
+        Already have an account?{" "}
+        <Link
+          href="/login"
+          className="font-medium text-black"
+        >
+          Login
+        </Link>
+      </p>
     </form>
   );
 };

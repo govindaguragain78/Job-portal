@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
@@ -73,6 +74,15 @@ const LoginForm = () => {
         error={errors.password?.message}
       />
 
+      <div className="text-right">
+        <Link
+          href="/forgot-password"
+          className="text-sm text-gray-600 hover:text-black"
+        >
+          Forgot Password?
+        </Link>
+      </div>
+
       <button
         type="submit"
         disabled={isPending}
@@ -80,6 +90,16 @@ const LoginForm = () => {
       >
         {isPending ? "Logging in..." : "Login"}
       </button>
+
+      <p className="text-center text-sm text-gray-600">
+        Don&apos;t have an account?{" "}
+        <Link
+          href="/register"
+          className="font-medium text-black"
+        >
+          Register
+        </Link>
+      </p>
     </form>
   );
 };
