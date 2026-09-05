@@ -21,11 +21,15 @@ const Navbar = () => {
     mutationFn: logoutUser,
 
     onSuccess: () => {
-      queryClient.setQueryData(["profile"], null);
-
       toast.success("Logged out successfully");
 
-      router.push("/login");
+      // Go to home page first
+      router.replace("/");
+
+      // Then clear logged-in user
+      setTimeout(() => {
+        queryClient.setQueryData(["profile"], null);
+      }, 100);
     },
 
     onError: () => {
@@ -48,6 +52,7 @@ const Navbar = () => {
             Jobs
           </Link>
 
+          {/* Logged out */}
           {!user && (
             <>
               <Link href="/login">
@@ -60,6 +65,7 @@ const Navbar = () => {
             </>
           )}
 
+          {/* Job Seeker */}
           {user?.role === UserRole.JOB_SEEKER && (
             <>
               <Link href="/profile">
@@ -72,19 +78,24 @@ const Navbar = () => {
             </>
           )}
 
+          {/* Employer */}
           {user?.role === UserRole.EMPLOYER && (
             <Link href="/employer/dashboard">
               Dashboard
             </Link>
           )}
 
+          {/* Logout */}
           {user && (
             <button
+              type="button"
               onClick={() => logout()}
               disabled={isPending}
               className="cursor-pointer"
             >
-              {isPending ? "Logging out..." : "Logout"}
+              {isPending
+                ? "Logging out..."
+                : "Logout"}
             </button>
           )}
         </div>
