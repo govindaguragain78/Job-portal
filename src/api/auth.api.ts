@@ -23,3 +23,7 @@ export const updateProfile = async (data: FormData) => {
   const response = await API.put("/auth/profile", data);
   return response.data;
 };
+export const logoutUser = async () => {
+  const response = await API.post("/auth/logout");
+  return response.data;
+};
