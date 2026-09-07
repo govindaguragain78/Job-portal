@@ -1,8 +1,17 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import toast from "react-hot-toast";
+import axios from "axios";
 
-import { getMyApplications } from "@/api/application.api";
+import {
+  getMyApplications,
+  withdrawApplication,
+} from "@/api/application.api";
 import { IApplication } from "@/types/application.types";
 import ProtectedRoute from "@/components/common/ProtectedRoute";
 import { useAuth } from "@/contexts/auth.context";
@@ -10,6 +19,7 @@ import { UserRole } from "@/types/auth.types";
 
 const ApplicationsPage = () => {
   const { user, isLoading: authLoading } = useAuth();
+  const queryClient = useQueryClient();
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["my-applications"],
@@ -17,6 +27,35 @@ const ApplicationsPage = () => {
     enabled:
       !authLoading &&
       user?.role === UserRole.JOB_SEEKER,
+  });
+
+  const {
+    mutate: withdraw,
+    isPending: isWithdrawing,
+  } = useMutation({
+    mutationFn: withdrawApplication,
+
+    onSuccess: (response) => {
+      toast.success(
+        response.message ||
+          "Application withdrawn successfully"
+      );
+
+      queryClient.invalidateQueries({
+        queryKey: ["my-applications"],
+      });
+    },
+
+    onError: (error: unknown) => {
+      if (axios.isAxiosError(error)) {
+        toast.error(
+          error.response?.data?.message ||
+            "Failed to withdraw application"
+        );
+      } else {
+        toast.error("Failed to withdraw application");
+      }
+    },
   });
 
   const applications: IApplication[] =
@@ -56,6 +95,19 @@ const ApplicationsPage = () => {
                   <p className="mt-2">
                     Status: {application.status}
                   </p>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      withdraw(application._id)
+                    }
+                    disabled={isWithdrawing}
+                    className="mt-4 border border-red-500 px-4 py-2 text-red-600 disabled:opacity-50"
+                  >
+                    {isWithdrawing
+                      ? "Withdrawing..."
+                      : "Withdraw Application"}
+                  </button>
                 </div>
               ))
             )}

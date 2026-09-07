@@ -39,3 +39,13 @@ export const updateApplicationStatus = async ({
 
   return response.data;
 };
+
+export const withdrawApplication = async (
+  applicationId: string
+) => {
+  const response = await API.delete(
+    `/applications/${applicationId}`
+  );
+
+  return response.data;
+};
