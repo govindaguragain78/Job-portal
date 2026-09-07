@@ -1,15 +1,20 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import axios from "axios";
 
 import { getSingleJob } from "@/api/jobs.api";
 import { applyForJob } from "@/api/application.api";
+import { useAuth } from "@/contexts/auth.context";
+import { UserRole } from "@/types/auth.types";
 
 const JobDetailsPage = () => {
   const params = useParams();
+  const router = useRouter();
+  const { user } = useAuth();
+
   const jobId = params.id as string;
 
   const { data, isLoading, isError } = useQuery({
@@ -37,6 +42,20 @@ const JobDetailsPage = () => {
       }
     },
   });
+
+  const handleApply = () => {
+    if (!user) {
+      router.push("/login");
+      return;
+    }
+
+    if (user.role !== UserRole.JOB_SEEKER) {
+      toast.error("Only Job Seekers can apply for jobs");
+      return;
+    }
+
+    mutate(jobId);
+  };
 
   const job = data?.data;
 
@@ -91,7 +110,7 @@ const JobDetailsPage = () => {
       </div>
 
       <button
-        onClick={() => mutate(jobId)}
+        onClick={handleApply}
         disabled={isPending}
         className="mt-6 bg-black px-5 py-2 text-white"
       >
