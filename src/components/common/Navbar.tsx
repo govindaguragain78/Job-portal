@@ -20,16 +20,18 @@ const Navbar = () => {
   const { mutate: logout, isPending } = useMutation({
     mutationFn: logoutUser,
 
-    onSuccess: () => {
+    onSuccess: async () => {
       toast.success("Logged out successfully");
 
-      // Go to home page first
+      await queryClient.cancelQueries({
+        queryKey: ["profile"],
+      });
+
       router.replace("/");
 
-      // Then clear logged-in user
       setTimeout(() => {
         queryClient.setQueryData(["profile"], null);
-      }, 100);
+      }, 500);
     },
 
     onError: () => {
@@ -52,7 +54,6 @@ const Navbar = () => {
             Jobs
           </Link>
 
-          {/* Logged out */}
           {!user && (
             <>
               <Link href="/login">
@@ -65,7 +66,6 @@ const Navbar = () => {
             </>
           )}
 
-          {/* Job Seeker */}
           {user?.role === UserRole.JOB_SEEKER && (
             <>
               <Link href="/profile">
@@ -78,14 +78,12 @@ const Navbar = () => {
             </>
           )}
 
-          {/* Employer */}
           {user?.role === UserRole.EMPLOYER && (
             <Link href="/employer/dashboard">
               Dashboard
             </Link>
           )}
 
-          {/* Logout */}
           {user && (
             <button
               type="button"

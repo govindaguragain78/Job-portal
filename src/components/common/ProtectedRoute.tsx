@@ -1,7 +1,10 @@
 "use client";
 
 import { ReactNode, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import {
+  usePathname,
+  useRouter,
+} from "next/navigation";
 
 import { useAuth } from "@/contexts/auth.context";
 import { UserRole } from "@/types/auth.types";
@@ -16,20 +19,31 @@ const ProtectedRoute = ({
   roles,
 }: ProtectedRouteProps) => {
   const router = useRouter();
+  const pathname = usePathname();
+
   const { user, isLoading } = useAuth();
 
   useEffect(() => {
     if (isLoading) return;
 
     if (!user) {
-      router.replace("/login");
+      if (pathname !== "/") {
+        router.replace("/login");
+      }
+
       return;
     }
 
     if (roles && !roles.includes(user.role)) {
       router.replace("/");
     }
-  }, [user, isLoading, roles, router]);
+  }, [
+    user,
+    isLoading,
+    roles,
+    router,
+    pathname,
+  ]);
 
   if (isLoading) {
     return <p>Loading...</p>;
