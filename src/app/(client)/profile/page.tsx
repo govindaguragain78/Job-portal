@@ -27,12 +27,12 @@ const ProfilePage = () => {
 
   return (
     <ProtectedRoute roles={[UserRole.JOB_SEEKER]}>
-      <section className="mx-auto max-w-3xl px-6 py-8">
+      <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <h1 className="text-3xl font-bold">
           My Profile
         </h1>
 
-        <div className="mt-6 border border-gray-200 bg-white p-6 text-black">
+        <div className="mt-6 border border-gray-200 bg-white p-4 text-black sm:p-6">
           {user.profileImage?.path && (
             <Image
               src={user.profileImage.path}
@@ -43,7 +43,7 @@ const ProfilePage = () => {
             />
           )}
 
-          <div className="space-y-3">
+          <div className="space-y-3 break-words">
             <p>
               <strong>Name:</strong> {user.name}
             </p>

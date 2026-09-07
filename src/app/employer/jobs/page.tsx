@@ -84,11 +84,9 @@ const EmployerJobsPage = () => {
                 {job.location}
               </p>
 
-              <p>
-                {job.jobType}
-              </p>
+              <p>{job.jobType}</p>
 
-              <div className="mt-4 flex gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href={`/employer/jobs/${job._id}/edit`}
                   className="border px-4 py-2"
@@ -98,7 +96,9 @@ const EmployerJobsPage = () => {
 
                 <button
                   type="button"
-                  onClick={() => removeJob(job._id)}
+                  onClick={() =>
+                    removeJob(job._id)
+                  }
                   disabled={isDeleting}
                   className="border px-4 py-2 disabled:opacity-50"
                 >
