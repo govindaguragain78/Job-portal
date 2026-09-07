@@ -97,15 +97,18 @@ const EmployerJobsPage = () => {
                 </Link>
 
                 <button
+                  type="button"
                   onClick={() => removeJob(job._id)}
                   disabled={isDeleting}
-                  className="border px-4 py-2"
+                  className="border px-4 py-2 disabled:opacity-50"
                 >
-                  {isDeleting ? "Deleting..." : "Delete"}
+                  {isDeleting
+                    ? "Deleting..."
+                    : "Delete"}
                 </button>
 
                 <Link
-                  href={`/employer/applicants/${job._id}`}
+                  href={`/employer/jobs/${job._id}/applications`}
                   className="bg-black px-4 py-2 text-white"
                 >
                   Applicants

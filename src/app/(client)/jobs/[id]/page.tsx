@@ -148,19 +148,19 @@ const JobDetailsPage = () => {
         </p>
       </div>
 
-      <button
-        onClick={handleApply}
-        disabled={
-          isPending || alreadyApplied
-        }
-        className="mt-6 bg-black px-5 py-2 text-white disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {alreadyApplied
-          ? "Already Applied"
-          : isPending
-          ? "Applying..."
-          : "Apply Now"}
-      </button>
+      {user?.role !== UserRole.EMPLOYER && (
+        <button
+          onClick={handleApply}
+          disabled={isPending || alreadyApplied}
+          className="mt-6 bg-black px-5 py-2 text-white disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {alreadyApplied
+            ? "Already Applied"
+            : isPending
+            ? "Applying..."
+            : "Apply Now"}
+        </button>
+      )}
     </section>
   );
 };
