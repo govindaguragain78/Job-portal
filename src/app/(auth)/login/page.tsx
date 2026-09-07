@@ -2,15 +2,25 @@ import LoginForm from "@/components/auth/LoginForm";
 
 const LoginPage = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <div className="w-full max-w-md p-6">
-        <h1 className="mb-6 text-2xl font-bold">
-          Login
-        </h1>
+    <main className="flex min-h-screen items-center justify-center px-4">
+      <section className="w-full max-w-md rounded-lg border border-gray-700 bg-black p-6 sm:p-8">
+        <div className="mb-6">
+          <p className="text-sm font-medium text-gray-400">
+            WELCOME BACK
+          </p>
+
+          <h1 className="mt-2 text-3xl font-bold text-white">
+            Login
+          </h1>
+
+          <p className="mt-2 text-sm text-gray-400">
+            Login to continue to your account.
+          </p>
+        </div>
 
         <LoginForm />
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 

@@ -12,7 +12,10 @@ import axios from "axios";
 import toast from "react-hot-toast";
 
 import { loginSchema } from "@/schema/auth.schema";
-import { loginUser, getProfile } from "@/api/auth.api";
+import {
+  loginUser,
+  getProfile,
+} from "@/api/auth.api";
 import {
   ILoginData,
   UserRole,
@@ -74,26 +77,28 @@ const LoginForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="w-full max-w-md space-y-4"
+      className="flex w-full max-w-md flex-col gap-5"
     >
-      <Input
-        label="Email"
-        type="email"
-        {...register("email")}
-        error={errors.email?.message}
-      />
+<Input
+  label="Email"
+  type="email"
+  placeholder="Enter your email"
+  {...register("email")}
+  error={errors.email?.message}
+/>
 
-      <Input
-        label="Password"
-        type="password"
-        {...register("password")}
-        error={errors.password?.message}
-      />
+<Input
+  label="Password"
+  type="password"
+  placeholder="Enter your password"
+  {...register("password")}
+  error={errors.password?.message}
+/>
 
-      <div className="text-right">
+      <div className="-mt-2 text-right">
         <Link
           href="/forgot-password"
-          className="text-sm text-gray-600 hover:text-black"
+          className="text-sm text-gray-400 transition-all duration-100 hover:text-white"
         >
           Forgot Password?
         </Link>
@@ -102,16 +107,18 @@ const LoginForm = () => {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full bg-black p-2 text-white"
+        className="w-full cursor-pointer rounded-md bg-white py-3 font-medium text-black transition-all duration-100 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isPending ? "Logging in..." : "Login"}
+        {isPending
+          ? "Logging in..."
+          : "Login"}
       </button>
 
-      <p className="text-center text-sm text-gray-600">
+      <p className="text-center text-sm text-gray-400">
         Don&apos;t have an account?{" "}
         <Link
           href="/register"
-          className="font-medium text-black"
+          className="font-medium text-white transition-all duration-100 hover:opacity-80"
         >
           Register
         </Link>

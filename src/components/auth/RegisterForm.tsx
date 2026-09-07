@@ -9,7 +9,10 @@ import toast from "react-hot-toast";
 
 import { registerSchema } from "@/schema/auth.schema";
 import { registerUser } from "@/api/auth.api";
-import { IRegisterData, UserRole } from "@/types/auth.types";
+import {
+  IRegisterData,
+  UserRole,
+} from "@/types/auth.types";
 import Input from "@/components/common/form/Input";
 
 const RegisterForm = () => {
@@ -27,8 +30,10 @@ const RegisterForm = () => {
 
     onSuccess: (response) => {
       toast.success(
-        response.message || "Registered successfully"
+        response.message ||
+          "Registered successfully"
       );
+
       reset();
     },
 
@@ -51,39 +56,44 @@ const RegisterForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="w-full max-w-md space-y-4"
+      className="flex w-full max-w-md flex-col gap-5"
     >
-      <Input
-        label="Name"
-        type="text"
-        {...register("name")}
-        error={errors.name?.message}
-      />
+<Input
+  label="Name"
+  type="text"
+  placeholder="Enter your name"
+  {...register("name")}
+  error={errors.name?.message}
+/>
 
-      <Input
-        label="Email"
-        type="email"
-        {...register("email")}
-        error={errors.email?.message}
-      />
+<Input
+  label="Email"
+  type="email"
+  placeholder="Enter your email"
+  {...register("email")}
+  error={errors.email?.message}
+/>
 
-      <Input
-        label="Password"
-        type="password"
-        {...register("password")}
-        error={errors.password?.message}
-      />
+<Input
+  label="Password"
+  type="password"
+  placeholder="Create a password"
+  {...register("password")}
+  error={errors.password?.message}
+/>
 
       <div>
-        <label className="mb-1 block">
+        <label className="mb-2 block text-sm font-medium text-white">
           Role
         </label>
 
         <select
           {...register("role")}
-          className="w-full border p-2"
+          className="w-full rounded-md border border-gray-600 bg-black p-3 text-white outline-none focus:border-gray-400"
         >
-          <option value="">Select role</option>
+          <option value="">
+            Select role
+          </option>
 
           <option value={UserRole.JOB_SEEKER}>
             Job Seeker
@@ -104,16 +114,18 @@ const RegisterForm = () => {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full bg-black p-2 text-white"
+        className="w-full cursor-pointer rounded-md bg-white py-3 font-medium text-black transition-all duration-100 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isPending ? "Registering..." : "Register"}
+        {isPending
+          ? "Registering..."
+          : "Register"}
       </button>
 
-      <p className="text-center text-sm text-gray-600">
+      <p className="text-center text-sm text-gray-400">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-medium text-black"
+          className="font-medium text-white transition-all duration-100 hover:opacity-80"
         >
           Login
         </Link>
