@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -23,24 +24,20 @@ const JobsPage = () => {
 
   const jobs: IJob[] = data?.data?.jobs || [];
 
-  if (isLoading) {
-    return <p>Loading jobs...</p>;
-  }
-
-  if (isError) {
-    return <p>Failed to load jobs.</p>;
-  }
-
   return (
     <section className="mx-auto max-w-6xl px-6 py-8">
-      <h1 className="text-3xl font-bold">Jobs</h1>
+      <h1 className="text-3xl font-bold">
+        Jobs
+      </h1>
 
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         <input
           type="text"
           placeholder="Search jobs"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) =>
+            setSearch(e.target.value)
+          }
           className="border border-gray-300 p-2"
         />
 
@@ -48,25 +45,47 @@ const JobsPage = () => {
           type="text"
           placeholder="Location"
           value={location}
-          onChange={(e) => setLocation(e.target.value)}
+          onChange={(e) =>
+            setLocation(e.target.value)
+          }
           className="border border-gray-300 p-2"
         />
 
         <select
           value={jobType}
-          onChange={(e) => setJobType(e.target.value)}
+          onChange={(e) =>
+            setJobType(e.target.value)
+          }
           className="border border-gray-300 p-2"
         >
-          <option value="">All Job Types</option>
-          <option value="Full Time">Full Time</option>
-          <option value="Part Time">Part Time</option>
-          <option value="Internship">Internship</option>
-          <option value="Contract">Contract</option>
+          <option value="">
+            All Job Types
+          </option>
+
+          <option value="Full Time">
+            Full Time
+          </option>
+
+          <option value="Part Time">
+            Part Time
+          </option>
+
+          <option value="Internship">
+            Internship
+          </option>
+
+          <option value="Contract">
+            Contract
+          </option>
         </select>
       </div>
 
       <div className="mt-8 space-y-4">
-        {jobs.length === 0 ? (
+        {isLoading ? (
+          <p>Loading jobs...</p>
+        ) : isError ? (
+          <p>Failed to load jobs.</p>
+        ) : jobs.length === 0 ? (
           <p>No jobs found.</p>
         ) : (
           jobs.map((job) => (
@@ -87,15 +106,17 @@ const JobsPage = () => {
               <p>{job.jobType}</p>
 
               {job.salary && (
-                <p>Salary: {job.salary}</p>
+                <p>
+                  Salary: {job.salary}
+                </p>
               )}
 
-              <a
+              <Link
                 href={`/jobs/${job._id}`}
                 className="mt-4 inline-block bg-black px-4 py-2 text-white"
               >
                 View Details
-              </a>
+              </Link>
             </div>
           ))
         )}
