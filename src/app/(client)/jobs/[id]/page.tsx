@@ -1,19 +1,30 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+} from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import axios from "axios";
 
 import { getSingleJob } from "@/api/jobs.api";
-import { applyForJob } from "@/api/application.api";
+import {
+  applyForJob,
+  getMyApplications,
+} from "@/api/application.api";
 import { useAuth } from "@/contexts/auth.context";
 import { UserRole } from "@/types/auth.types";
+import { IApplication } from "@/types/application.types";
 
 const JobDetailsPage = () => {
   const params = useParams();
   const router = useRouter();
-  const { user } = useAuth();
+
+  const {
+    user,
+    isLoading: authLoading,
+  } = useAuth();
 
   const jobId = params.id as string;
 
@@ -22,13 +33,35 @@ const JobDetailsPage = () => {
     queryFn: () => getSingleJob(jobId),
   });
 
+  const {
+    data: applicationsData,
+    refetch: refetchApplications,
+  } = useQuery({
+    queryKey: ["my-applications"],
+    queryFn: getMyApplications,
+    enabled:
+      !authLoading &&
+      user?.role === UserRole.JOB_SEEKER,
+  });
+
+  const applications: IApplication[] =
+    applicationsData?.data || [];
+
+  const alreadyApplied = applications.some(
+    (application) =>
+      application.job?._id === jobId
+  );
+
   const { mutate, isPending } = useMutation({
     mutationFn: applyForJob,
 
-    onSuccess: (response) => {
+    onSuccess: async (response) => {
       toast.success(
-        response.message || "Applied successfully"
+        response.message ||
+          "Applied successfully"
       );
+
+      await refetchApplications();
     },
 
     onError: (error: unknown) => {
@@ -50,7 +83,13 @@ const JobDetailsPage = () => {
     }
 
     if (user.role !== UserRole.JOB_SEEKER) {
-      toast.error("Only Job Seekers can apply for jobs");
+      toast.error(
+        "Only Job Seekers can apply for jobs"
+      );
+      return;
+    }
+
+    if (alreadyApplied) {
       return;
     }
 
@@ -111,10 +150,16 @@ const JobDetailsPage = () => {
 
       <button
         onClick={handleApply}
-        disabled={isPending}
-        className="mt-6 bg-black px-5 py-2 text-white"
+        disabled={
+          isPending || alreadyApplied
+        }
+        className="mt-6 bg-black px-5 py-2 text-white disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isPending ? "Applying..." : "Apply Now"}
+        {alreadyApplied
+          ? "Already Applied"
+          : isPending
+          ? "Applying..."
+          : "Apply Now"}
       </button>
     </section>
   );
