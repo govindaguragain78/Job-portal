@@ -25,6 +25,14 @@ export interface IRegisterData {
   name: string;
   email: string;
   password: string;
+  confirmPassword: string;
+  role: UserRole;
+}
+
+export interface IRegisterRequest {
+  name: string;
+  email: string;
+  password: string;
   role: UserRole;
 }
 

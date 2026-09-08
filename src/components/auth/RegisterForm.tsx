@@ -50,7 +50,12 @@ const RegisterForm = () => {
   });
 
   const onSubmit = (data: IRegisterData) => {
-    mutate(data);
+    const {
+      confirmPassword,
+      ...registerData
+    } = data;
+
+    mutate(registerData);
   };
 
   return (
@@ -58,29 +63,37 @@ const RegisterForm = () => {
       onSubmit={handleSubmit(onSubmit)}
       className="flex w-full max-w-md flex-col gap-5"
     >
-<Input
-  label="Name"
-  type="text"
-  placeholder="Enter your name"
-  {...register("name")}
-  error={errors.name?.message}
-/>
+      <Input
+        label="Name"
+        type="text"
+        placeholder="Enter your name"
+        {...register("name")}
+        error={errors.name?.message}
+      />
 
-<Input
-  label="Email"
-  type="email"
-  placeholder="Enter your email"
-  {...register("email")}
-  error={errors.email?.message}
-/>
+      <Input
+        label="Email"
+        type="email"
+        placeholder="Enter your email"
+        {...register("email")}
+        error={errors.email?.message}
+      />
 
-<Input
-  label="Password"
-  type="password"
-  placeholder="Create a password"
-  {...register("password")}
-  error={errors.password?.message}
-/>
+      <Input
+        label="Password"
+        type="password"
+        placeholder="Create a password"
+        {...register("password")}
+        error={errors.password?.message}
+      />
+
+      <Input
+        label="Confirm Password"
+        type="password"
+        placeholder="Confirm your password"
+        {...register("confirmPassword")}
+        error={errors.confirmPassword?.message}
+      />
 
       <div>
         <label className="mb-2 block text-sm font-medium text-white">

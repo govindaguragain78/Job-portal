@@ -2,39 +2,68 @@ import API from "./index";
 
 import {
   ILoginData,
-  IRegisterData,
+  IRegisterRequest,
 } from "@/types/auth.types";
 
-export const registerUser = async (data: IRegisterData) => {
-  const response = await API.post("/auth/register", data);
+export const registerUser = async (
+  data: IRegisterRequest
+) => {
+  const response = await API.post(
+    "/auth/register",
+    data
+  );
+
   return response.data;
 };
 
-export const loginUser = async (data: ILoginData) => {
-  const response = await API.post("/auth/login", data);
+export const loginUser = async (
+  data: ILoginData
+) => {
+  const response = await API.post(
+    "/auth/login",
+    data
+  );
+
   return response.data;
 };
 
 export const getProfile = async () => {
-  const response = await API.get("/auth/profile");
+  const response = await API.get(
+    "/auth/profile"
+  );
+
   return response.data;
 };
 
-export const updateProfile = async (data: FormData) => {
-  const response = await API.put("/auth/profile", data);
+export const updateProfile = async (
+  data: FormData
+) => {
+  const response = await API.put(
+    "/auth/profile",
+    data
+  );
+
   return response.data;
 };
 
 export const logoutUser = async () => {
-  const response = await API.post("/auth/logout");
+  const response = await API.post(
+    "/auth/logout"
+  );
+
   return response.data;
 };
 
 // Forgot password
-export const forgotPassword = async (email: string) => {
-  const response = await API.post("/auth/forgot-password", {
-    email,
-  });
+export const forgotPassword = async (
+  email: string
+) => {
+  const response = await API.post(
+    "/auth/forgot-password",
+    {
+      email,
+    }
+  );
 
   return response.data;
 };
