@@ -1,7 +1,11 @@
+"use client";
+
 import { ReactNode } from "react";
+
 import Navbar from "@/components/common/Navbar";
+// import withAuth from "@/hoc/withAuth.hoc";
 import { UserRole } from "@/types/auth.types";
-import ProtectedRoute from "@/components/common/ProtectedRoute";
+import withAuth from "@/hoc/withAuth.hoc";
 
 const EmployerLayout = ({
   children,
@@ -12,13 +16,16 @@ const EmployerLayout = ({
     <>
       <Navbar />
 
-      <ProtectedRoute roles={[UserRole.EMPLOYER]}>
-        <main className="mx-auto w-full max-w-6xl px-6 py-8">
-          {children}
-        </main>
-      </ProtectedRoute>
+      <main className="mx-auto w-full max-w-6xl px-6 py-8">
+        {children}
+      </main>
     </>
   );
 };
 
-export default EmployerLayout;
+const PrivateLayout = withAuth(
+  EmployerLayout,
+  [UserRole.EMPLOYER]
+);
+
+export default PrivateLayout;
