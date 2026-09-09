@@ -95,7 +95,7 @@ const CompanyPage = () => {
         Company
       </h1>
 
-      <p className="mt-2 text-gray-600">
+      <p className="mt-2 text-gray-400">
         {company
           ? "Update your company information."
           : "Create your company before posting jobs."}
@@ -103,7 +103,7 @@ const CompanyPage = () => {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="mt-6 max-w-xl space-y-4"
+        className="mt-6 max-w-xl space-y-4 rounded-lg border border-gray-700 bg-black p-6"
       >
         <Input
           label="Company Name"
@@ -112,13 +112,14 @@ const CompanyPage = () => {
         />
 
         <div>
-          <label className="mb-1 block">
+          <label className="mb-2 block text-sm font-medium text-white">
             Description
           </label>
 
           <textarea
             {...register("description")}
-            className="min-h-32 w-full border p-2"
+            className="min-h-32 w-full rounded-md border border-gray-300 bg-white p-3 text-black outline-none focus:border-gray-500"
+            placeholder="Enter company description"
           />
 
           {errors.description && (
@@ -130,6 +131,7 @@ const CompanyPage = () => {
 
         <Input
           label="Location"
+          placeholder="Enter company location"
           {...register("location")}
           error={errors.location?.message}
         />
@@ -144,7 +146,7 @@ const CompanyPage = () => {
         <button
           type="submit"
           disabled={isPending}
-          className="bg-black px-5 py-2 text-white"
+          className="rounded-md bg-white px-5 py-3 font-bold text-black transition-all duration-100 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending
             ? "Saving..."

@@ -47,23 +47,29 @@ const ForgotPasswordPage = () => {
   };
 
   return (
-    <section className="flex min-h-screen items-center justify-center px-6">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold">
-          Forgot Password
-        </h1>
+    <main className="flex min-h-screen items-center justify-center px-4">
+      <section className="w-full max-w-md rounded-lg border border-gray-700 bg-black p-6 sm:p-8">
+        <div className="mb-6">
+          <p className="text-sm font-medium text-gray-400">
+            PASSWORD RECOVERY
+          </p>
 
-        <p className="mt-2 text-gray-600">
-          Enter your email and we&apos;ll send you a
-          password reset link.
-        </p>
+          <h1 className="mt-2 text-3xl font-bold text-white">
+            Forgot Password
+          </h1>
+
+          <p className="mt-2 text-sm text-gray-400">
+            Enter your email and we&apos;ll send you a
+            password reset link.
+          </p>
+        </div>
 
         <form
           onSubmit={handleSubmit}
-          className="mt-6 space-y-4"
+          className="flex flex-col gap-5"
         >
           <div>
-            <label className="mb-1 block">
+            <label className="mb-2 block text-sm font-medium text-white">
               Email
             </label>
 
@@ -73,7 +79,7 @@ const ForgotPasswordPage = () => {
               onChange={(e) =>
                 setEmail(e.target.value)
               }
-              className="w-full border p-2"
+              className="w-full rounded-md border border-gray-300 bg-white p-3 text-black outline-none placeholder:text-gray-500 focus:border-gray-500"
               placeholder="Enter your email"
             />
           </div>
@@ -81,7 +87,7 @@ const ForgotPasswordPage = () => {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full bg-black p-2 text-white"
+            className="w-full rounded-md bg-white py-3 font-bold text-black transition-all duration-100 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isPending
               ? "Sending..."
@@ -89,17 +95,17 @@ const ForgotPasswordPage = () => {
           </button>
         </form>
 
-        <p className="mt-4 text-center text-sm text-gray-600">
+        <p className="mt-5 text-center text-sm text-gray-400">
           Remember your password?{" "}
           <Link
             href="/login"
-            className="font-medium text-black"
+            className="font-medium text-white hover:underline"
           >
             Login
           </Link>
         </p>
-      </div>
-    </section>
+      </section>
+    </main>
   );
 };
 

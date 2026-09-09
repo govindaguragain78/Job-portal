@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -83,13 +84,24 @@ const EditJobPage = () => {
 
   return (
     <section>
-      <h1 className="mb-6 text-3xl font-bold">
+      <Link
+        href="/employer/jobs"
+        className="mb-4 inline-block text-sm text-gray-400 transition-all duration-200 hover:text-white"
+      >
+        ← Back
+      </Link>
+
+      <h1 className="text-3xl font-bold">
         Edit Job
       </h1>
 
+      <p className="mt-2 text-gray-400">
+        Update your job information.
+      </p>
+
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="max-w-xl space-y-4"
+        className="mt-5 max-w-lg space-y-4 rounded-lg border border-gray-700 bg-black p-5"
       >
         <Input
           label="Job Title"
@@ -98,13 +110,13 @@ const EditJobPage = () => {
         />
 
         <div>
-          <label className="mb-1 block">
+          <label className="mb-2 block text-sm font-medium text-white">
             Description
           </label>
 
           <textarea
             {...register("description")}
-            className="min-h-32 w-full border p-2"
+            className="min-h-32 w-full rounded-md border border-gray-300 bg-white p-3 text-black outline-none focus:border-gray-500"
           />
 
           {errors.description && (
@@ -130,13 +142,13 @@ const EditJobPage = () => {
         />
 
         <div>
-          <label className="mb-1 block">
+          <label className="mb-2 block text-sm font-medium text-white">
             Job Type
           </label>
 
           <select
             {...register("jobType")}
-            className="w-full border p-2"
+            className="w-full rounded-md border border-gray-300 bg-white p-2 text-black outline-none focus:border-gray-500"
           >
             <option value="">
               Select job type
@@ -158,12 +170,18 @@ const EditJobPage = () => {
               Contract
             </option>
           </select>
+
+          {errors.jobType && (
+            <p className="mt-1 text-sm text-red-500">
+              {errors.jobType.message}
+            </p>
+          )}
         </div>
 
         <button
           type="submit"
           disabled={isPending}
-          className="bg-black px-5 py-2 text-white"
+          className="rounded-md bg-white px-5 py-2 font-bold text-black transition-all duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? "Updating..." : "Update Job"}
         </button>

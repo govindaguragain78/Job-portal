@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
   useMutation,
@@ -84,32 +85,48 @@ const JobApplicationsPage = () => {
 
   return (
     <section>
+      <Link
+        href="/employer/jobs"
+        className="mb-4 inline-block text-sm text-gray-400 transition-all duration-200 hover:text-white"
+      >
+        ← Back
+      </Link>
+
       <h1 className="text-3xl font-bold">
         Applicants
       </h1>
 
+      <p className="mt-2 text-gray-400">
+        View and manage job applicants.
+      </p>
+
       <div className="mt-6 space-y-4">
         {applications.length === 0 ? (
-          <p>No applicants found.</p>
+          <p className="text-gray-400">
+            No applicants found.
+          </p>
         ) : (
           applications.map((application) => (
             <div
               key={application._id}
-              className="border border-gray-200 bg-white p-5 text-black"
+              className="rounded-lg border border-gray-700 bg-black p-5 text-white"
             >
               <h2 className="text-xl font-semibold">
                 {application.applicant?.name}
               </h2>
 
-              <p className="mt-2">
+              <p className="mt-2 text-gray-400">
                 {application.applicant?.email}
               </p>
 
-              <p className="mt-2">
-                Status: {application.status}
+              <p className="mt-3 text-sm text-gray-400">
+                Status:{" "}
+                <span className="font-medium text-white">
+                  {application.status}
+                </span>
               </p>
 
-              <div className="mt-4 flex gap-3">
+              <div className="mt-4 flex flex-wrap gap-3">
                 <button
                   type="button"
                   disabled={isPending}
@@ -119,7 +136,7 @@ const JobApplicationsPage = () => {
                       "SHORTLISTED"
                     )
                   }
-                  className="bg-black px-4 py-2 text-white disabled:opacity-50"
+                  className="rounded-md bg-white px-4 py-2 font-medium text-black transition-all duration-200 hover:opacity-90 disabled:opacity-50"
                 >
                   Shortlist
                 </button>
@@ -133,7 +150,7 @@ const JobApplicationsPage = () => {
                       "REJECTED"
                     )
                   }
-                  className="border border-gray-400 px-4 py-2 disabled:opacity-50"
+                  className="rounded-md border border-gray-500 px-4 py-2 transition-all duration-200 hover:border-red-500 hover:text-red-500 disabled:opacity-50"
                 >
                   Reject
                 </button>

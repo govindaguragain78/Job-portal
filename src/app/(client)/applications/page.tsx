@@ -71,8 +71,12 @@ const ApplicationsPage = () => {
         My Applications
       </h1>
 
+      <p className="mt-2 text-gray-400">
+        View and manage your job applications.
+      </p>
+
       {isLoading ? (
-        <p className="mt-6">
+        <p className="mt-6 text-gray-400">
           Loading applications...
         </p>
       ) : isError ? (
@@ -82,19 +86,24 @@ const ApplicationsPage = () => {
       ) : (
         <div className="mt-6 space-y-4">
           {applications.length === 0 ? (
-            <p>No applications found.</p>
+            <p className="text-gray-400">
+              No applications found.
+            </p>
           ) : (
             applications.map((application) => (
               <div
                 key={application._id}
-                className="border border-gray-200 bg-white p-5 text-black"
+                className="rounded-lg border border-gray-700 bg-black p-5 text-white"
               >
                 <h2 className="text-xl font-semibold">
                   {application.job?.title}
                 </h2>
 
-                <p className="mt-2">
-                  Status: {application.status}
+                <p className="mt-3 text-sm text-gray-400">
+                  Status:{" "}
+                  <span className="font-medium text-white">
+                    {application.status}
+                  </span>
                 </p>
 
                 <button
@@ -103,7 +112,7 @@ const ApplicationsPage = () => {
                     withdraw(application._id)
                   }
                   disabled={isWithdrawing}
-                  className="mt-4 border border-red-500 px-4 py-2 text-red-600 disabled:opacity-50"
+                  className="mt-4 rounded-md bg-white px-4 py-2 font-medium text-black transition-all duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isWithdrawing
                     ? "Withdrawing..."
