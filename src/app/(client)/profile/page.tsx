@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useQuery } from "@tanstack/react-query";
 
 import { getProfile } from "@/api/auth.api";
-import ProfileForm from "@/components/profile/ProfileForm";
+import ProfileForm from "@/components/jobseeker/form/ProfileForm";
 import { UserRole } from "@/types/auth.types";
 import withAuth from "@/hoc/withAuth.hoc";
 
