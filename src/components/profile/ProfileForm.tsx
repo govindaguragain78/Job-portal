@@ -6,12 +6,12 @@ import {
   useMutation,
   useQueryClient,
 } from "@tanstack/react-query";
-import axios from "axios";
 import toast from "react-hot-toast";
 
 import { updateProfile } from "@/api/auth.api";
 import { IUser } from "@/types/auth.types";
 import Input from "@/components/common/ui/Input";
+import FileInput from "@/components/common/ui/FileInput";
 
 interface ProfileFormProps {
   user: IUser;
@@ -61,17 +61,11 @@ const ProfileForm = ({
       });
     },
 
-    onError: (error: unknown) => {
-      if (axios.isAxiosError(error)) {
-        toast.error(
-          error.response?.data?.message ||
-            "Failed to update profile"
-        );
-      } else {
-        toast.error(
+    onError: (error: Error) => {
+      toast.error(
+        error?.message ??
           "Failed to update profile"
-        );
-      }
+      );
     },
   });
 
@@ -135,60 +129,57 @@ const ProfileForm = ({
       </h2>
 
       <Input
+        register={register}
+        id="phone"
         label="Phone"
-        {...register("phone")}
-        error={errors.phone?.message}
+        name="phone"
+        placeholder="Enter your phone number"
+        error={errors?.phone?.message}
       />
 
       <Input
+        register={register}
+        id="location"
         label="Location"
-        {...register("location")}
-        error={errors.location?.message}
+        name="location"
+        placeholder="Enter your location"
+        error={errors?.location?.message}
       />
 
       <Input
+        register={register}
+        id="skills"
         label="Skills"
+        name="skills"
         placeholder="React, Node.js, MongoDB"
-        {...register("skills")}
-        error={errors.skills?.message}
+        error={errors?.skills?.message}
       />
 
-      <div>
-        <label className="mb-2 block text-sm font-medium text-white">
-          Bio
-        </label>
+      <Input
+        register={register}
+        id="bio"
+        label="Bio"
+        name="bio"
+        placeholder="Write something about yourself"
+        error={errors?.bio?.message}
+        multiline
+      />
 
-        <textarea
-          {...register("bio")}
-          className="min-h-28 w-full rounded-md border border-gray-300 bg-white p-3 text-black outline-none focus:border-gray-500"
-        />
-      </div>
+      <FileInput
+        register={register}
+        id="profileImage"
+        label="Profile Image"
+        name="profileImage"
+        accept=".png,.jpg,.jpeg,.webp"
+      />
 
-      <div>
-        <label className="mb-2 block text-sm font-medium text-white">
-          Profile Image
-        </label>
-
-        <input
-          type="file"
-          accept=".png,.jpg,.jpeg,.webp"
-          {...register("profileImage")}
-          className="block w-full rounded-md border border-gray-600 p-2 text-sm text-white"
-        />
-      </div>
-
-      <div>
-        <label className="mb-2 block text-sm font-medium text-white">
-          Resume
-        </label>
-
-        <input
-          type="file"
-          accept=".pdf"
-          {...register("resume")}
-          className="block w-full rounded-md border border-gray-600 p-2 text-sm text-white"
-        />
-      </div>
+      <FileInput
+        register={register}
+        id="resume"
+        label="Resume"
+        name="resume"
+        accept=".pdf"
+      />
 
       <button
         type="submit"
