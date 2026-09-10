@@ -11,7 +11,7 @@ import toast from "react-hot-toast";
 
 import { updateProfile } from "@/api/auth.api";
 import { IUser } from "@/types/auth.types";
-import Input from "@/components/common/form/Input";
+import Input from "@/components/common/ui/Input";
 
 interface ProfileFormProps {
   user: IUser;

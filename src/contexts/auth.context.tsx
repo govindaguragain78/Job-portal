@@ -1,20 +1,32 @@
 "use client";
 
-import { createContext, useContext } from "react";
-import { IUser } from "@/types/auth.types";
+import React from "react";
+import {
+  ILoginData,
+  IUser,
+} from "@/types/auth.types";
 
-interface IAuthContext {
+type TAuthContext = {
   user: IUser | null;
   isLoading: boolean;
-}
+  logout: () => void;
+  login: (data: ILoginData) => void;
+};
 
-const AuthContext = createContext<IAuthContext>({
+const initialValue: TAuthContext = {
   user: null,
-  isLoading: true,
-});
+  isLoading: false,
+  logout: () => {},
+  login: () => {},
+};
+
+const AuthContext =
+  React.createContext<TAuthContext>(
+    initialValue
+  );
 
 export const useAuth = () => {
-  return useContext(AuthContext);
+  return React.useContext(AuthContext);
 };
 
 export default AuthContext;

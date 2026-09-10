@@ -1,30 +1,107 @@
 "use client";
 
-import { ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
+import React from "react";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 import AuthContext from "@/contexts/auth.context";
-import { getProfile } from "@/api/auth.api";
-import { IUser } from "@/types/auth.types";
+import {
+  getProfile,
+  loginUser,
+  logoutUser,
+} from "@/api/auth.api";
+import { UserRole } from "@/types/auth.types";
 
 const AuthProvider = ({
   children,
-}: {
-  children: ReactNode;
-}) => {
+}: Readonly<{
+  children: React.ReactNode;
+}>) => {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+
   const { data, isLoading } = useQuery({
-    queryKey: ["profile"],
     queryFn: getProfile,
+    queryKey: ["profile"],
     retry: false,
   });
 
-  const user: IUser | null = data?.data || null;
+  //* login
+  const {
+    mutate: loginMutate,
+    isPending: loginPending,
+  } = useMutation({
+    mutationFn: loginUser,
+
+    onSuccess: (data) => {
+      toast.success(
+        data?.message ?? "Login successful"
+      );
+
+      queryClient.invalidateQueries({
+        queryKey: ["profile"],
+      });
+
+      if (
+        data?.data?.role === UserRole.EMPLOYER
+      ) {
+        router.replace(
+          "/employer/dashboard"
+        );
+      } else {
+        router.replace("/jobs");
+      }
+    },
+
+    onError: (error: Error) => {
+      toast.error(
+        error?.message ?? "Login failed"
+      );
+    },
+  });
+
+  //* logout
+  const {
+    mutate: logoutMutate,
+    isPending: logoutPending,
+  } = useMutation({
+    mutationFn: logoutUser,
+
+    onSuccess: (data) => {
+      toast.success(
+        data?.message ?? "Logout successful"
+      );
+
+      queryClient.setQueryData(
+        ["profile"],
+        null
+      );
+
+      router.replace("/");
+    },
+
+    onError: (error: Error) => {
+      toast.error(
+        error?.message ?? "Logout failed"
+      );
+    },
+  });
 
   return (
     <AuthContext.Provider
       value={{
-        user,
-        isLoading,
+        user: data?.data ?? null,
+        isLoading:
+          !!isLoading ||
+          !!loginPending ||
+          !!logoutPending,
+        login: loginMutate,
+        logout: logoutMutate,
       }}
     >
       {children}

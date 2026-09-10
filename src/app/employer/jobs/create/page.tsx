@@ -9,7 +9,7 @@ import toast from "react-hot-toast";
 import { createJob } from "@/api/jobs.api";
 import { jobSchema } from "@/schema/job.schema";
 import { ICreateJobData } from "@/types/job.types";
-import Input from "@/components/common/form/Input";
+import Input from "@/components/common/ui/Input";
 
 const CreateJobPage = () => {
   const {

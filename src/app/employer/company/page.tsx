@@ -18,7 +18,7 @@ import {
 } from "@/api/company.api";
 import { companySchema } from "@/schema/company.schema";
 import { ICompanyData } from "@/types/company.types";
-import Input from "@/components/common/form/Input";
+import Input from "@/components/common/ui/Input";
 
 const CompanyPage = () => {
   const queryClient = useQueryClient();
