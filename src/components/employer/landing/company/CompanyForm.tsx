@@ -17,6 +17,7 @@ import {
 import { companySchema } from "@/schema/company.schema";
 import { ICompanyData } from "@/types/company.types";
 import Input from "@/components/common/ui/Input";
+import Button from "@/components/common/ui/Button";
 
 interface IProps {
   company?: ICompanyData;
@@ -120,17 +121,17 @@ const CompanyForm = ({ company }: IProps) => {
         error={errors.website?.message}
       />
 
-      <button
+      <Button
         type="submit"
+        label={
+          isPending
+            ? "Saving..."
+            : company
+              ? "Update Company"
+              : "Create Company"
+        }
         disabled={isPending}
-        className="rounded-md bg-white px-5 py-3 font-bold text-black transition-all duration-100 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {isPending
-          ? "Saving..."
-          : company
-          ? "Update Company"
-          : "Create Company"}
-      </button>
+      />
     </form>
   );
 };

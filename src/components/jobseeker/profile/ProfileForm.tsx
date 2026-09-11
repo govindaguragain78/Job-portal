@@ -12,6 +12,7 @@ import { updateProfile } from "@/api/auth.api";
 import { IUser } from "@/types/auth.types";
 import Input from "@/components/common/ui/Input";
 import FileInput from "@/components/common/ui/FileInput";
+import Button from "@/components/common/ui/Button";
 
 interface ProfileFormProps {
   user: IUser;
@@ -42,8 +43,7 @@ const ProfileForm = ({
     reset({
       phone: user.phone || "",
       location: user.location || "",
-      skills:
-        user.skills?.join(", ") || "",
+      skills: user.skills?.join(", ") || "",
       bio: user.bio || "",
     });
   }, [user, reset]);
@@ -181,15 +181,15 @@ const ProfileForm = ({
         accept=".pdf"
       />
 
-      <button
+      <Button
         type="submit"
+        label={
+          isPending
+            ? "Updating..."
+            : "Update Profile"
+        }
         disabled={isPending}
-        className="rounded-md bg-white px-5 py-2 font-bold text-black transition-all duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {isPending
-          ? "Updating..."
-          : "Update Profile"}
-      </button>
+      />
     </form>
   );
 };

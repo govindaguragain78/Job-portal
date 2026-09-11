@@ -18,6 +18,7 @@ import {
 import { jobSchema } from "@/schema/job.schema";
 import { ICreateJobData } from "@/types/job.types";
 import Input from "@/components/common/ui/Input";
+import Button from "@/components/common/ui/Button";
 
 const EditJobForm = () => {
   const params = useParams();
@@ -54,7 +55,8 @@ const EditJobForm = () => {
 
     onSuccess: (response) => {
       toast.success(
-        response.message || "Job updated successfully"
+        response.message ||
+          "Job updated successfully"
       );
     },
 
@@ -65,12 +67,16 @@ const EditJobForm = () => {
             "Failed to update job"
         );
       } else {
-        toast.error("Failed to update job");
+        toast.error(
+          "Failed to update job"
+        );
       }
     },
   });
 
-  const onSubmit = (formData: ICreateJobData) => {
+  const onSubmit = (
+    formData: ICreateJobData
+  ) => {
     mutate({
       id: jobId,
       data: formData,
@@ -164,15 +170,15 @@ const EditJobForm = () => {
         )}
       </div>
 
-      <button
+      <Button
         type="submit"
+        label={
+          isPending
+            ? "Updating..."
+            : "Update Job"
+        }
         disabled={isPending}
-        className="rounded-md bg-white px-5 py-2 font-bold text-black transition-all duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {isPending
-          ? "Updating..."
-          : "Update Job"}
-      </button>
+      />
     </form>
   );
 };
