@@ -3,7 +3,6 @@
 import { ReactNode } from "react";
 
 import Navbar from "@/components/common/Navbar";
-// import withAuth from "@/hoc/withAuth.hoc";
 import { UserRole } from "@/types/auth.types";
 import withAuth from "@/hoc/withAuth.hoc";
 

@@ -1,43 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import {
-  useMutation,
-  useQueryClient,
-} from "@tanstack/react-query";
-import toast from "react-hot-toast";
 
 import { useAuth } from "@/contexts/auth.context";
 import { UserRole } from "@/types/auth.types";
-import { logoutUser } from "@/api/auth.api";
 
 const Navbar = () => {
-  const { user } = useAuth();
-  const router = useRouter();
-  const queryClient = useQueryClient();
-
-  const { mutate: logout, isPending } = useMutation({
-    mutationFn: logoutUser,
-
-    onSuccess: async () => {
-      toast.success("Logged out successfully");
-
-      await queryClient.cancelQueries({
-        queryKey: ["profile"],
-      });
-
-      router.replace("/");
-
-      setTimeout(() => {
-        queryClient.setQueryData(["profile"], null);
-      }, 500);
-    },
-
-    onError: () => {
-      toast.error("Failed to logout");
-    },
-  });
+  const {
+    user,
+    logout,
+    isLoading,
+  } = useAuth();
 
   return (
     <nav className="border-b border-gray-200 bg-white text-black">
@@ -88,10 +61,10 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => logout()}
-              disabled={isPending}
+              disabled={isLoading}
               className="cursor-pointer"
             >
-              {isPending
+              {isLoading
                 ? "Logging out..."
                 : "Logout"}
             </button>

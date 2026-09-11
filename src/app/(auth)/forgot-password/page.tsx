@@ -6,6 +6,13 @@ const ForgotPasswordPage = () => {
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
       <section className="w-full max-w-md rounded-lg border border-gray-700 bg-black p-6 sm:p-8">
+        <Link
+          href="/login"
+          className="mb-5 inline-block text-sm text-gray-400 transition-all duration-200 hover:text-white"
+        >
+          ← Back to Login
+        </Link>
+
         <div className="mb-6">
           <p className="text-sm font-medium text-gray-400">
             PASSWORD RECOVERY
@@ -22,16 +29,6 @@ const ForgotPasswordPage = () => {
         </div>
 
         <ForgotPasswordForm />
-
-        <p className="mt-5 text-center text-sm text-gray-400">
-          Remember your password?{" "}
-          <Link
-            href="/login"
-            className="font-medium text-white hover:underline"
-          >
-            Login
-          </Link>
-        </p>
       </section>
     </main>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import ApplicationSection from "@/components/jobseeker/landing/applicatoins/ApplicationSection";
+import ApplicationSection from "@/components/jobseeker/landing/applications/ApplicationSection";
 import withAuth from "@/hoc/withAuth.hoc";
 import { UserRole } from "@/types/auth.types";
 
