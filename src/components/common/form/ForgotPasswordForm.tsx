@@ -6,6 +6,7 @@ import axios from "axios";
 import toast from "react-hot-toast";
 
 import { forgotPassword } from "@/api/auth.api";
+import Button from "@/components/common/ui/Button";
 
 const ForgotPasswordForm = () => {
   const [email, setEmail] = useState("");
@@ -27,9 +28,7 @@ const ForgotPasswordForm = () => {
             "Failed to send reset link"
         );
       } else {
-        toast.error(
-          "Failed to send reset link"
-        );
+        toast.error("Failed to send reset link");
       }
     },
   });
@@ -64,23 +63,17 @@ const ForgotPasswordForm = () => {
           id="email"
           type="email"
           value={email}
-          onChange={(e) =>
-            setEmail(e.target.value)
-          }
+          onChange={(e) => setEmail(e.target.value)}
           className="w-full rounded-md border border-gray-300 bg-white p-3 text-black outline-none placeholder:text-gray-500 focus:border-gray-500"
           placeholder="Enter your email"
         />
       </div>
 
-      <button
+      <Button
         type="submit"
+        label={isPending ? "Sending..." : "Send Reset Link"}
         disabled={isPending}
-        className="w-full rounded-md bg-white py-3 font-bold text-black transition-all duration-100 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {isPending
-          ? "Sending..."
-          : "Send Reset Link"}
-      </button>
+      />
     </form>
   );
 };

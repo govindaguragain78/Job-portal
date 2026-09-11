@@ -7,6 +7,7 @@ import axios from "axios";
 import toast from "react-hot-toast";
 
 import { resetPassword } from "@/api/auth.api";
+import Button from "@/components/common/ui/Button";
 
 const ResetPasswordForm = () => {
   const params = useParams();
@@ -19,8 +20,7 @@ const ResetPasswordForm = () => {
     useState("");
 
   const { mutate, isPending } = useMutation({
-    mutationFn: () =>
-      resetPassword(token, password),
+    mutationFn: () => resetPassword(token, password),
 
     onSuccess: (response) => {
       toast.success(
@@ -38,9 +38,7 @@ const ResetPasswordForm = () => {
             "Failed to reset password"
         );
       } else {
-        toast.error(
-          "Failed to reset password"
-        );
+        toast.error("Failed to reset password");
       }
     },
   });
@@ -58,9 +56,7 @@ const ResetPasswordForm = () => {
     }
 
     if (password !== confirmPassword) {
-      toast.error(
-        "Passwords do not match"
-      );
+      toast.error("Passwords do not match");
       return;
     }
 
@@ -112,15 +108,15 @@ const ResetPasswordForm = () => {
         />
       </div>
 
-      <button
+      <Button
         type="submit"
+        label={
+          isPending
+            ? "Resetting..."
+            : "Reset Password"
+        }
         disabled={isPending}
-        className="w-full rounded-md bg-white py-3 font-bold text-black transition-all duration-100 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {isPending
-          ? "Resetting..."
-          : "Reset Password"}
-      </button>
+      />
     </form>
   );
 };
