@@ -1,6 +1,7 @@
 import { ICreateJobData } from "@/types/job.types";
 import API from "./index";
 
+//* get all jobs
 export const getAllJobs = async (params?: {
   search?: string;
   location?: string;
@@ -8,31 +9,74 @@ export const getAllJobs = async (params?: {
   page?: number;
   limit?: number;
 }) => {
-  const response = await API.get("/jobs", {
-    params,
-  });
+  try {
+    const response = await API.get("/jobs", {
+      params,
+    });
 
-  return response.data;
+    return response.data;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } catch (error: any) {
+    console.log(error);
+    throw error?.response?.data;
+  }
 };
 
-export const getSingleJob = async (id: string) => {
-  const response = await API.get(`/jobs/${id}`);
+//* get single job
+export const getSingleJob = async (
+  id: string
+) => {
+  try {
+    const response = await API.get(
+      `/jobs/${id}`
+    );
 
-  return response.data;
+    return response.data;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } catch (error: any) {
+    console.log(error);
+    throw error?.response?.data;
+  }
 };
 
+//* get employer jobs
 export const getEmployerJobs = async () => {
-  const response = await API.get("/jobs/my-jobs");
+  try {
+    const response = await API.get(
+      "/jobs/my-jobs"
+    );
 
-  return response.data;
+    return response.data;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } catch (error: any) {
+    console.log(error);
+    throw error?.response?.data;
+  }
 };
 
-export const createJob = async (data: ICreateJobData) => {
-  const response = await API.post("/jobs", data);
+//* create job
+export const createJob = async (
+  data: ICreateJobData
+) => {
+  try {
+    const response = await API.post(
+      "/jobs",
+      data
+    );
 
-  return response.data;
+    return response.data;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } catch (error: any) {
+    console.log(error);
+    throw error?.response?.data;
+  }
 };
 
+//* update job
 export const updateJob = async ({
   id,
   data,
@@ -40,13 +84,35 @@ export const updateJob = async ({
   id: string;
   data: ICreateJobData;
 }) => {
-  const response = await API.put(`/jobs/${id}`, data);
+  try {
+    const response = await API.put(
+      `/jobs/${id}`,
+      data
+    );
 
-  return response.data;
+    return response.data;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } catch (error: any) {
+    console.log(error);
+    throw error?.response?.data;
+  }
 };
 
-export const deleteJob = async (id: string) => {
-  const response = await API.delete(`/jobs/${id}`);
+//* delete job
+export const deleteJob = async (
+  id: string
+) => {
+  try {
+    const response = await API.delete(
+      `/jobs/${id}`
+    );
 
-  return response.data;
+    return response.data;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } catch (error: any) {
+    console.log(error);
+    throw error?.response?.data;
+  }
 };
