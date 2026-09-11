@@ -25,7 +25,10 @@ const AuthProvider = ({
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useQuery({
+  const {
+    data,
+    isLoading: profileLoading,
+  } = useQuery({
     queryFn: getProfile,
     queryKey: ["profile"],
     retry: false,
@@ -48,7 +51,8 @@ const AuthProvider = ({
       });
 
       if (
-        data?.data?.role === UserRole.EMPLOYER
+        data?.data?.role ===
+        UserRole.EMPLOYER
       ) {
         router.replace(
           "/employer/dashboard"
@@ -60,7 +64,8 @@ const AuthProvider = ({
 
     onError: (error: Error) => {
       toast.error(
-        error?.message ?? "Login failed"
+        error?.message ??
+          "Login failed"
       );
     },
   });
@@ -74,7 +79,8 @@ const AuthProvider = ({
 
     onSuccess: (data) => {
       toast.success(
-        data?.message ?? "Logout successful"
+        data?.message ??
+          "Logout successful"
       );
 
       queryClient.setQueryData(
@@ -87,7 +93,8 @@ const AuthProvider = ({
 
     onError: (error: Error) => {
       toast.error(
-        error?.message ?? "Logout failed"
+        error?.message ??
+          "Logout failed"
       );
     },
   });
@@ -97,7 +104,7 @@ const AuthProvider = ({
       value={{
         user: data?.data ?? null,
         isLoading:
-          !!isLoading ||
+          !!profileLoading ||
           !!loginPending ||
           !!logoutPending,
         login: loginMutate,
