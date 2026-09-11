@@ -2,17 +2,19 @@ import React from "react";
 import {
   FieldValues,
   Path,
+  RegisterOptions,
   UseFormRegister,
 } from "react-hook-form";
 import { LuAsterisk } from "react-icons/lu";
 
 interface IProps<T extends FieldValues> {
   name: Path<T>;
-  type?: "text" | "password" | "email";
+  type?: "text" | "password" | "email" | "number";
   label: string;
   placeholder?: string;
   id: string;
   register: UseFormRegister<T>;
+  registerOptions?: RegisterOptions<T>;
   error?: string;
   required?: boolean;
   multiline?: boolean;
@@ -27,6 +29,7 @@ function Input<T extends FieldValues>({
   placeholder = "Start typing...",
   type = "text",
   register,
+  registerOptions,
   error,
 }: IProps<T>) {
   return (
@@ -49,7 +52,7 @@ function Input<T extends FieldValues>({
 
       {multiline ? (
         <textarea
-          {...register(name)}
+          {...register(name, registerOptions)}
           id={id}
           placeholder={placeholder}
           className={`min-h-40 w-full rounded-md border bg-white px-3 py-3 text-black outline-none placeholder:text-gray-500 ${
@@ -60,7 +63,7 @@ function Input<T extends FieldValues>({
         />
       ) : (
         <input
-          {...register(name)}
+          {...register(name, registerOptions)}
           id={id}
           placeholder={placeholder}
           type={type}
