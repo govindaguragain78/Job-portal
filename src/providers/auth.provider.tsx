@@ -64,8 +64,7 @@ const AuthProvider = ({
 
     onError: (error: Error) => {
       toast.error(
-        error?.message ??
-          "Login failed"
+        error?.message ?? "Login failed"
       );
     },
   });
@@ -77,24 +76,30 @@ const AuthProvider = ({
   } = useMutation({
     mutationFn: logoutUser,
 
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
       toast.success(
-        data?.message ??
-          "Logout successful"
+        data?.message ?? "Logout successful"
       );
 
-      queryClient.setQueryData(
-        ["profile"],
-        null
-      );
+      await queryClient.cancelQueries({
+        queryKey: ["profile"],
+      });
 
+      // First leave the protected page
       router.replace("/");
+
+      // Then clear the logged-in user
+      setTimeout(() => {
+        queryClient.setQueryData(
+          ["profile"],
+          null
+        );
+      }, 300);
     },
 
     onError: (error: Error) => {
       toast.error(
-        error?.message ??
-          "Logout failed"
+        error?.message ?? "Logout failed"
       );
     },
   });
@@ -103,10 +108,12 @@ const AuthProvider = ({
     <AuthContext.Provider
       value={{
         user: data?.data ?? null,
+
         isLoading:
           !!profileLoading ||
           !!loginPending ||
           !!logoutPending,
+
         login: loginMutate,
         logout: logoutMutate,
       }}

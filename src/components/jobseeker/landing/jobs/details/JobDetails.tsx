@@ -88,6 +88,7 @@ const JobDetails = () => {
 
   const handleApply = () => {
     if (!user) {
+      toast.error("Login required");
       router.push("/login");
       return;
     }

@@ -12,6 +12,9 @@ const Navbar = () => {
     isLoading,
   } = useAuth();
 
+  const linkStyle =
+    "rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-800 transition-all duration-200 hover:bg-gray-200";
+
   return (
     <nav className="border-b border-gray-200 bg-white text-black">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
@@ -22,18 +25,27 @@ const Navbar = () => {
           Job Portal
         </Link>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-gray-700 md:gap-6">
-          <Link href="/jobs">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/jobs"
+            className={linkStyle}
+          >
             Jobs
           </Link>
 
           {!user && (
             <>
-              <Link href="/login">
+              <Link
+                href="/login"
+                className={linkStyle}
+              >
                 Login
               </Link>
 
-              <Link href="/register">
+              <Link
+                href="/register"
+                className={linkStyle}
+              >
                 Register
               </Link>
             </>
@@ -41,18 +53,27 @@ const Navbar = () => {
 
           {user?.role === UserRole.JOB_SEEKER && (
             <>
-              <Link href="/profile">
+              <Link
+                href="/profile"
+                className={linkStyle}
+              >
                 Profile
               </Link>
 
-              <Link href="/applications">
+              <Link
+                href="/applications"
+                className={linkStyle}
+              >
                 My Applications
               </Link>
             </>
           )}
 
           {user?.role === UserRole.EMPLOYER && (
-            <Link href="/employer/dashboard">
+            <Link
+              href="/employer/dashboard"
+              className={linkStyle}
+            >
               Dashboard
             </Link>
           )}
@@ -62,7 +83,7 @@ const Navbar = () => {
               type="button"
               onClick={() => logout()}
               disabled={isLoading}
-              className="cursor-pointer"
+              className="cursor-pointer rounded-md border border-gray-300 bg-gray-200 px-4 py-2 text-sm font-semibold text-black transition-all duration-200 hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading
                 ? "Logging out..."
